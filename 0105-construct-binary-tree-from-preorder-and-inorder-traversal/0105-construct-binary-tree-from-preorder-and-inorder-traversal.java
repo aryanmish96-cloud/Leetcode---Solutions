@@ -1,23 +1,37 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
 class Solution {
-    private int i = 0;
-    private int p = 0;
-
+    int preOrderIndex ;
     public TreeNode buildTree(int[] preorder, int[] inorder) {
-        return build(preorder, inorder, Integer.MIN_VALUE);
+        preOrderIndex = 0;
+        return buildTree(preorder , inorder , 0 ,inorder.length-1);
     }
-
-    private TreeNode build(int[] preorder, int[] inorder, int stop) {
-        if (p >= preorder.length) {
+   private TreeNode buildTree(int[]preorder , int[] inorder , int left , int right){
+        if(left>right){
             return null;
         }
-        if (inorder[i] == stop) {
-            ++i;
-            return null;
+        int rootValue = preorder[preOrderIndex++];
+        TreeNode root = new TreeNode(rootValue);
+        int rootIndex = left ;
+        while(inorder[rootIndex]!=rootValue){
+            rootIndex++;
         }
+        root.left = buildTree(preorder , inorder ,left,rootIndex-1);
+        root.right = buildTree(preorder , inorder , rootIndex+1,right);
 
-        TreeNode node = new TreeNode(preorder[p++]);
-        node.left = build(preorder, inorder, node.val);
-        node.right = build(preorder, inorder, stop);
-        return node;
+        return root;
     }
 }
