@@ -1,37 +1,23 @@
-import java.util.ArrayDeque;
-import java.util.Queue;
-
 class Solution {
     public int findCircleNum(int[][] isConnected) {
         int n = isConnected.length;
-        boolean[] visited = new boolean[n];
-        int provinces = 0;
-
-        Queue<Integer> queue = new ArrayDeque<>();
-
-        for (int city = 0; city < n; city++) {
-            if (visited[city]) {
-                continue;
-            }
-
-            provinces++;
-            visited[city] = true;
-            queue.offer(city);
-
-            while (!queue.isEmpty()) {
-                int current = queue.poll();
-
-                for (int neighbor = 0; neighbor < n; neighbor++) {
-                    if (isConnected[current][neighbor] == 1
-                            && !visited[neighbor]) {
-
-                        visited[neighbor] = true;
-                        queue.offer(neighbor);
-                    }
-                }
+        int [] visited = new int[n];
+        int count = 0;
+        for(int i = 0; i<n; i++){
+            if(visited[i] == 0){
+                dfs(i,isConnected , visited);
+                count++;
             }
         }
+        return count ;
+    }
 
-        return provinces;
+    private void dfs(int node , int[][]isConnected , int[]visited){
+        visited[node] = 1;
+         for(int i = 0 ; i<isConnected.length; i++){
+            if(isConnected[node][i]== 1 && visited[i]!=1){
+                dfs(i , isConnected , visited);
+            }
+         }
     }
 }
