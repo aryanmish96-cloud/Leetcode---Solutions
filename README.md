@@ -236,6 +236,7 @@ If you found these patterns helpful for your interview prep, please leave a **St
 | [0841-keys-and-rooms](https://github.com/aryanmish96-cloud/Leetcode---Solutions/tree/master/0841-keys-and-rooms) |
 | [0994-rotting-oranges](https://github.com/aryanmish96-cloud/Leetcode---Solutions/tree/master/0994-rotting-oranges) |
 | [1020-number-of-enclaves](https://github.com/aryanmish96-cloud/Leetcode---Solutions/tree/master/1020-number-of-enclaves) |
+| [2608-shortest-cycle-in-a-graph](https://github.com/aryanmish96-cloud/Leetcode---Solutions/tree/master/2608-shortest-cycle-in-a-graph) |
 | [3286-find-a-safe-walk-through-a-grid](https://github.com/aryanmish96-cloud/Leetcode---Solutions/tree/master/3286-find-a-safe-walk-through-a-grid) |
 ## Binary Tree
 |  |
@@ -521,6 +522,7 @@ If you found these patterns helpful for your interview prep, please leave a **St
 | [0547-number-of-provinces](https://github.com/aryanmish96-cloud/Leetcode---Solutions/tree/master/0547-number-of-provinces) |
 | [0684-redundant-connection](https://github.com/aryanmish96-cloud/Leetcode---Solutions/tree/master/0684-redundant-connection) |
 | [0841-keys-and-rooms](https://github.com/aryanmish96-cloud/Leetcode---Solutions/tree/master/0841-keys-and-rooms) |
+| [2608-shortest-cycle-in-a-graph](https://github.com/aryanmish96-cloud/Leetcode---Solutions/tree/master/2608-shortest-cycle-in-a-graph) |
 | [3286-find-a-safe-walk-through-a-grid](https://github.com/aryanmish96-cloud/Leetcode---Solutions/tree/master/3286-find-a-safe-walk-through-a-grid) |
 ## Heap (Priority Queue)
 |  |
