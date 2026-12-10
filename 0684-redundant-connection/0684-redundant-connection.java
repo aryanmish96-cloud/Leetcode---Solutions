@@ -1,44 +1,53 @@
 class Solution {
+    int[] parent;
+    int[] rank;
+
     public int[] findRedundantConnection(int[][] edges) {
         int n = edges.length;
-        boolean[][] graph = new boolean[n + 1][n + 1];
+        parent = new int[n + 1];
+        rank = new int[n + 1];
+
+        // Initially, each node is its own group.
+        for (int node = 1; node <= n; node++) {
+            parent[node] = node;
+        }
 
         for (int[] edge : edges) {
             int u = edge[0];
             int v = edge[1];
 
-            // Check before adding this edge
-            boolean[] visited = new boolean[n + 1];
+            int rootU = find(u);
+            int rootV = find(v);
 
-            if (hasPath(u, v, graph, visited)) {
-                return edge; // This edge creates a cycle
+            // Same root means u and v are already connected.
+            if (rootU == rootV) {
+                return edge;
             }
 
-            // No path existed, so safely add the edge
-            graph[u][v] = true;
-            graph[v][u] = true;
+            // Join the two groups.
+            union(rootU, rootV);
         }
 
         return new int[0];
     }
 
-    private boolean hasPath(int current, int target,
-                            boolean[][] graph, boolean[] visited) {
-        if (current == target) {
-            return true;
+    private int find(int node) {
+        if (parent[node] != node) {
+            // Path compression: connect node directly to its group root.
+            parent[node] = find(parent[node]);
         }
+        return parent[node];
+    }
 
-        visited[current] = true;
-
-        // Check every possible neighbor in the adjacency matrix
-        for (int next = 1; next < graph.length; next++) {
-            if (graph[current][next] && !visited[next]) {
-                if (hasPath(next, target, graph, visited)) {
-                    return true;
-                }
-            }
+    private void union(int rootU, int rootV) {
+        // Attach the shorter tree under the taller tree.
+        if (rank[rootU] < rank[rootV]) {
+            parent[rootU] = rootV;
+        } else if (rank[rootU] > rank[rootV]) {
+            parent[rootV] = rootU;
+        } else {
+            parent[rootV] = rootU;
+            rank[rootU]++;
         }
-
-        return false;
     }
 }
